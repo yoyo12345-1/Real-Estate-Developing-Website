@@ -1,0 +1,6 @@
+{
+  "name": "Kestrel Estates",
+  "description": "Architectural real estate development platform for residential, commercial, and land properties with full search, inquiries, customer accounts, and administration.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

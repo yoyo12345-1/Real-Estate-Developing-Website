@@ -1,0 +1,237 @@
+@import "tailwindcss";
+
+@theme {
+  --color-parchment: #F5EEDC;
+  --color-sand-light: #E7E6E1;
+  --color-accent: #F2A154;
+  --color-accent-hover: #DE8E40;
+  --color-nav: #314E52;
+  --color-nav-deep: #243B3E;
+  --color-ink: #223437;
+  --color-ink-muted: #526568;
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #F5EEDC;
+    color: #223437;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  *:focus-visible {
+    outline: 2px solid #F2A154;
+    outline-offset: 2px;
+  }
+
+  a,
+  a:hover,
+  a:focus,
+  a:active {
+    text-decoration: none;
+  }
+
+  a,
+  button,
+  [role="button"],
+  select,
+  summary,
+  label[for],
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="range"],
+  input[type="file"],
+  input[type="file"]::file-selector-button {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Custom architectural range slider */
+input[type="range"].kestrel-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(49, 78, 82, 0.22);
+  outline: none;
+}
+
+input[type="range"].kestrel-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  background: #F2A154;
+  border: 2px solid #314E52;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].kestrel-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.14);
+}
+
+input[type="range"].kestrel-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 2px;
+  background: #F2A154;
+  border: 2px solid #314E52;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerInRight {
+  from {
+    opacity: 0;
+    transform: translateX(36px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes traySlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heartPop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.32); }
+  70% { transform: scale(0.92); }
+  100% { transform: scale(1); }
+}
+
+@keyframes heroDrift {
+  0% { transform: scale(1.02) translate3d(0, 0, 0); }
+  50% { transform: scale(1.07) translate3d(-1%, -0.5%, 0); }
+  100% { transform: scale(1.02) translate3d(0, 0, 0); }
+}
+
+@keyframes lampSway {
+  0% { transform: rotate(-1.4deg); }
+  50% { transform: rotate(1.4deg); }
+  100% { transform: rotate(-1.4deg); }
+}
+
+@keyframes hintFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+
+@keyframes cordNudge {
+  0% { transform: translateY(0); }
+  35% { transform: translateY(10px); }
+  65% { transform: translateY(-3px); }
+  100% { transform: translateY(0); }
+}
+
+@keyframes lampLightBloom {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.22);
+  }
+  28% {
+    opacity: 0.88;
+    transform: scale(0.68);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.22);
+  }
+}
+
+.animate-toast-in {
+  animation: toastIn 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-drawer-in {
+  animation: drawerInRight 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-tray-up {
+  animation: traySlideUp 240ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-heart-pop {
+  animation: heartPop 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-hero-drift {
+  animation: heroDrift 24s ease-in-out infinite;
+}
+
+.animate-lamp-sway {
+  animation: lampSway 5.5s ease-in-out infinite;
+}
+
+.animate-hint-float {
+  animation: hintFloat 1.9s ease-in-out infinite;
+}
+
+.animate-cord-nudge {
+  animation: cordNudge 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-lamp-burst {
+  animation: lampLightBloom 880ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-toast-in,
+  .animate-drawer-in,
+  .animate-tray-up,
+  .animate-heart-pop,
+  .animate-hero-drift,
+  .animate-lamp-sway,
+  .animate-hint-float,
+  .animate-cord-nudge,
+  .animate-lamp-burst {
+    animation: none !important;
+  }
+}

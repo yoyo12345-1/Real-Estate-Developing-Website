@@ -1,0 +1,16 @@
+Options -MultiViews -Indexes
+RewriteEngine On
+
+# Pass Authorization header through Apache to PHP
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Route all /api/* requests to PHP front controller
+RewriteRule ^api(/.*)?$ api/index.php [QSA,L]
+
+# Allow real files and directories (JS, CSS, images, uploads) to serve directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Fallback all other routes to React SPA index.html
+RewriteRule ^ index.html [L]
